@@ -6,43 +6,41 @@ plugins {
 group 'com.timsdt.helper'
 version '1.0'
 
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
+
 repositories {
     mavenCentral()
 }
 
 dependencies {
-    implementation "org.apache.commons:commons-lang3:3.12.0"
-    implementation "org.apache.commons:commons-collections4:4.4"
-    implementation "org.apache.commons:commons-compress:1.21"
-    implementation "org.apache.commons:commons-text:1.9"
+    implementation "org.apache.commons:commons-lang3:3.22.0"
+    implementation "org.apache.commons:commons-collections4:4.6.0"
+    implementation "org.apache.commons:commons-compress:1.28.0"
+    implementation "org.apache.commons:commons-text:1.15.0"
     implementation "org.apache.commons:commons-math3:3.6.1"
-    implementation "org.apache.commons:commons-pool2:2.11.1"
-    implementation "org.apache.commons:commons-csv:1.9.0"
-    implementation "org.apache.commons:commons-configuration2:2.8.0"
-    implementation "org.apache.httpcomponents:httpclient:4.5.13"
-    implementation "commons-io:commons-io:2.11.0"
-    implementation "org.apache.pdfbox:pdfbox:2.0.26"
+    implementation "org.apache.commons:commons-pool2:2.13.1"
+    implementation "org.apache.commons:commons-csv:1.14.1"
+    implementation "org.apache.commons:commons-configuration2:2.15.1"
+    implementation "org.apache.httpcomponents.client5:httpclient5:5.6.5"
+    implementation "commons-io:commons-io:2.22.0"
+    implementation "org.apache.pdfbox:pdfbox:3.0.8"
 
-    implementation "com.fasterxml.jackson.core:jackson-core:2.13.3"
-    implementation "com.fasterxml.jackson.core:jackson-databind:2.13.3"
-    implementation "com.fasterxml.jackson.core:jackson-annotations:2.13.3"
+    implementation "com.fasterxml.jackson.core:jackson-core:2.23.0"
+    implementation "com.fasterxml.jackson.core:jackson-databind:2.23.0"
+    implementation "com.fasterxml.jackson.core:jackson-annotations:2.23"
 
-    implementation "org.jsoup:jsoup:1.15.2"
+    implementation "org.jsoup:jsoup:1.24.1"
 
-    implementation "org.seleniumhq.selenium:selenium-java:4.3.0"
-    implementation "org.seleniumhq.selenium:selenium-server:3.141.59"
-    implementation "org.seleniumhq.selenium:selenium-chrome-driver:4.3.0"
-    implementation "org.seleniumhq.selenium:selenium-firefox-driver:4.3.0"
-    implementation "org.seleniumhq.selenium:htmlunit-driver:3.62.0"
-    implementation "org.seleniumhq.selenium:selenium-remote-driver:4.3.0"
-    implementation "org.seleniumhq.selenium:selenium-edge-driver:4.3.0"
-    implementation "org.seleniumhq.selenium:selenium-opera-driver:4.3.0"
-    implementation "org.seleniumhq.selenium:selenium-devtools:4.0.0-rc-1"
-    implementation "org.seleniumhq.selenium:selenium-devtools-v102:4.3.0"
+    // selenium-java bundles chrome, firefox, edge, safari, remote, and current devtools drivers
+    implementation "org.seleniumhq.selenium:selenium-java:4.54.0"
+    implementation "org.seleniumhq.selenium:htmlunit3-driver:4.54.0"
 
-
-    testImplementation 'org.junit.jupiter:junit-jupiter-api:5.8.2'
-    testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine:5.8.2'
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.14.4'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.14.4'
 }
 
 jar {
@@ -53,8 +51,8 @@ jar {
     from {
         configurations.runtimeClasspath.collect { it.isDirectory() ? it : zipTree(it) }
     }
+    exclude 'META-INF/*.SF', 'META-INF/*.DSA', 'META-INF/*.RSA'
 }
-
 
 test {
     useJUnitPlatform()
